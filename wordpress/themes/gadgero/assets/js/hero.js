@@ -62,8 +62,8 @@
     for(var i=0;i<N;i++){ pbase[i*3] = (Math.random()-.5)*34; pbase[i*3+1] = Math.random()*20; pbase[i*3+2] = -14 + Math.random()*13; pspd[i] = .35 + Math.random()*.9; }
     var pg = new T.BufferGeometry(); pg.setAttribute("position", new T.BufferAttribute(ppos,3));
     var sc = document.createElement("canvas"); sc.width = sc.height = 64; var sx = sc.getContext("2d");
-    var sg = sx.createRadialGradient(32,32,0,32,32,32); sg.addColorStop(0,"rgba(255,255,255,1)"); sg.addColorStop(.25,"rgba(160,230,255,.8)"); sg.addColorStop(1,"rgba(60,160,255,0)"); sx.fillStyle = sg; sx.fillRect(0,0,64,64);
-    var points = new T.Points(pg, new T.PointsMaterial({size:.26, map:new T.CanvasTexture(sc), transparent:true, opacity:.8, depthWrite:false, blending:T.AdditiveBlending, toneMapped:false, sizeAttenuation:true}));
+    var sg = sx.createRadialGradient(32,32,0,32,32,32); sg.addColorStop(0,"rgba(30,79,214,1)"); sg.addColorStop(.3,"rgba(90,130,240,.55)"); sg.addColorStop(1,"rgba(120,160,255,0)"); /* light stage: soft cobalt dust */ sx.fillStyle = sg; sx.fillRect(0,0,64,64);
+    var points = new T.Points(pg, new T.PointsMaterial({size:.26, map:new T.CanvasTexture(sc), transparent:true, opacity:.35, depthWrite:false, blending:T.NormalBlending, toneMapped:false, sizeAttenuation:true}));
     points.frustumCulled = false; scene.add(points);
     function stepParticles(time){
       for(var i=0;i<N;i++){
