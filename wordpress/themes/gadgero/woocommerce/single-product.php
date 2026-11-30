@@ -158,7 +158,7 @@ while ( have_posts() ) :
 							<h3><?php echo esc_html( $group ); ?></h3>
 							<dl><?php foreach ( $list as $row ) : ?><div><dt><?php echo esc_html( $row[0] ); ?></dt><dd><?php echo esc_html( $row[1] ); ?></dd></div><?php endforeach; ?></dl>
 						<?php endforeach; ?>
-						<p class="spec-note">Technische Daten laut Herstellerangaben.</p>
+						<p class="spec-note">Technische Daten laut Herstellerangaben.<?php echo false !== strpos( (string) get_post_meta( $product->get_id(), '_gadgero_specs', true ), '(*)' ) ? ' (*) Standard-Lieferumfang des Herstellers.' : ''; ?></p>
 					<?php else : ?>
 						<dl>
 							<?php foreach ( $attrs as $tax => $a ) : ?>

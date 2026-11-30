@@ -10,8 +10,10 @@
 defined( 'ABSPATH' ) || exit;
 
 $items = array(
-	array( 'tag', 'Alle Gerätedetails im Angebot', 'Modell, Speicher, Farbe und Zustand stehen in jedem Angebot und bleiben bis zur Bestellbestätigung gleich.' ),
-	array( 'battery', 'Akkuzustand bei Refurbished', 'Für jedes Refurbished-Gerät geben wir die gemessene Akkukapazität an.' ),
+	array( 'tag', 'Alle Gerätedetails im Angebot', 'Modell, Speicher und Farbe stehen in jedem Angebot und bleiben bis zur Bestellbestätigung gleich.' ),
+	function_exists( 'gadgero_has_refurbished' ) && gadgero_has_refurbished()
+		? array( 'battery', 'Akkuzustand bei Refurbished', 'Für jedes Refurbished-Gerät geben wir die gemessene Akkukapazität an.' )
+		: array( 'phone', 'Technische Daten und Lieferumfang', 'Zu jedem Modell nennen wir die Herstellerdaten und den Inhalt der Verpackung.' ),
 	array( 'user', 'Bestellen als Gast', 'Sie bestellen ohne Kundenkonto. Ihre Daten nutzen wir nur für die Bestellung.' ),
 	array( 'support', 'Persönliche Beratung', 'Fragen zu Modell, Lagerbestand oder Ankauf? Wir helfen vor dem Kauf weiter.' ),
 );

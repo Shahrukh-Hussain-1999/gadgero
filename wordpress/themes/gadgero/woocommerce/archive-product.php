@@ -45,6 +45,7 @@ $filtered = $cond || $current;
 			<h1 class="sec"><?php echo esc_html( $title ); ?></h1>
 			<?php if ( $current && $current->description ) : ?><div class="lead"><?php echo wp_kses_post( wpautop( $current->description ) ); ?></div><?php endif; ?>
 			<div class="filters">
+				<?php if ( gadgero_has_refurbished() || $cond ) : // review 30.11.2026: no empty "Refurbished" filter ?>
 				<div class="fgroup">
 					<p class="fgroup-label" id="f-cond">Zustand</p>
 					<div class="seg" role="group" aria-labelledby="f-cond">
@@ -53,6 +54,7 @@ $filtered = $cond || $current;
 						<a class="seg-b" href="<?php echo esc_url( $keep( add_query_arg( 'filter_condition', 'refurbished', $base ) ) ); ?>" <?php echo 'refurbished' === $cond ? 'aria-current="true"' : ''; ?>>Refurbished</a>
 					</div>
 				</div>
+				<?php endif; ?>
 				<div class="fgroup">
 					<p class="fgroup-label" id="f-cat">Kategorie</p>
 					<nav class="chips" aria-labelledby="f-cat">

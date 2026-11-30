@@ -17,6 +17,38 @@ $count = function ( $slug ) {
 	return $t ? (int) $t->count : 0;
 };
 ?>
+<?php
+if ( $count( 'refurbished' ) < 1 ) :
+	// Review 30.11.2026: no refurbished devices on sale → the two entries are the real categories instead.
+	$routes = array();
+	foreach ( array( 'smartphones' => array( 'Apple & Samsung', 'iPhone 14 – 17 Pro Max, Galaxy S24 – S26' ), 'tablets' => array( 'Apple', 'iPad und iPad Air' ) ) as $slug => $txt ) {
+		$t = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $t && $t->count > 0 ) {
+			$routes[] = array( $t, $txt );
+		}
+	}
+	?>
+<section class="routes" id="routes" aria-labelledby="routes-h">
+	<div class="wrap">
+		<h2 class="sr-only" id="routes-h">Kategorien</h2>
+		<div class="route-grid<?php echo count( $routes ) > 1 ? '' : ' one'; ?>">
+			<?php foreach ( $routes as $i => $r ) : ?>
+			<a class="route <?php echo 0 === $i ? 'route-new' : 'route-ref'; ?>" href="<?php echo esc_url( get_term_link( $r[0] ) ); ?>">
+				<span class="route-body">
+					<span class="route-kicker"><?php echo esc_html( $r[1][0] ); ?></span>
+					<b><?php echo esc_html( $r[0]->name ); ?></b>
+					<span><?php echo esc_html( $r[1][1] ); ?></span>
+				</span>
+				<em><?php echo (int) $r[0]->count; ?> Modelle <span aria-hidden="true">&rarr;</span></em>
+			</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+	<?php
+	return;
+endif;
+?>
 <section class="routes" id="routes" aria-labelledby="routes-h">
 	<div class="wrap">
 		<h2 class="sr-only" id="routes-h">Neu oder Refurbished</h2>

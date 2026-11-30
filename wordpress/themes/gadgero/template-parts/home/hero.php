@@ -28,8 +28,8 @@ $tags    = array_filter( array_map( 'trim', preg_split( '/\R/', gadgero_campaign
 
 		<div class="hero-copy" id="heroCopy">
 			<div class="hero-head">
-				<p class="hero-eyebrow"><?php echo esc_html( gadgero_condition_label( $any ? gadgero_condition( $any ) : '' ) ); ?></p>
-				<?php if ( $name ) : ?><h1 class="hero-title"><?php echo esc_html( $name ); ?></h1><?php endif; ?>
+				<h1 class="hero-eyebrow">Neue Smartphones &amp; Tablets von Apple und Samsung</h1>
+				<?php if ( $name ) : ?><h2 class="hero-title"><?php echo esc_html( $name ); ?></h2><?php endif; ?>
 				<div class="hero-slides">
 					<div class="hero-slide is-on" data-from="0" data-to=".34">
 						<p><?php echo esc_html( gadgero_campaign_text( 'gadgero_campaign_intro' ) ); ?></p>
@@ -49,7 +49,7 @@ $tags    = array_filter( array_map( 'trim', preg_split( '/\R/', gadgero_campaign
 					<?php else : ?>
 						<p class="from on-request">Preis auf Anfrage</p>
 					<?php endif; ?>
-					<a class="explore" href="<?php echo esc_url( $any->get_permalink() ); ?>"><?php echo esc_html( sprintf( '%s ansehen', $name ) ); ?> <span aria-hidden="true">&rarr;</span></a>
+					<a class="explore" href="<?php echo esc_url( $any->get_permalink() ); ?>">Details ansehen<span class="screen-reader-text"> – <?php echo esc_html( $name ); ?></span> <span aria-hidden="true">&rarr;</span></a>
 				<?php else : ?>
 					<?php echo gadgero_flag( 'campaign product missing or unpublished' ); // phpcs:ignore ?>
 				<?php endif; ?>

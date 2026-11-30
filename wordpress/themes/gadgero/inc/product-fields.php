@@ -135,7 +135,7 @@ function gadgero_specs( WC_Product $p ) {
 /** Spec groups required per category (brief item 07). */
 function gadgero_spec_required( WC_Product $p ) {
 	$req = array(
-		'phones'       => array( 'Display', 'Leistung', 'Kamera', 'Konnektivität', 'Abmessungen & Gewicht', 'Lieferumfang' ),
+		'smartphones'  => array( 'Display', 'Leistung', 'Kamera', 'Konnektivität', 'Abmessungen & Gewicht', 'Lieferumfang' ),
 		'tablets'      => array( 'Display', 'Leistung', 'Kamera', 'Konnektivität', 'Abmessungen & Gewicht', 'Lieferumfang' ),
 		'laptops'      => array( 'Display', 'Leistung', 'Anschlüsse', 'Tastatur', 'Abmessungen & Gewicht', 'Lieferumfang' ),
 		'desktops'     => array( 'Leistung', 'Anschlüsse', 'Tastatur', 'Abmessungen & Gewicht', 'Lieferumfang' ),

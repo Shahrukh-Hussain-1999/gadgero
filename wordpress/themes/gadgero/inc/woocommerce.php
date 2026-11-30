@@ -18,6 +18,12 @@ add_filter( 'loop_shop_per_page', fn() => 24 );
 /* Condition (product level: New / Refurbished) and attributes         */
 /* ------------------------------------------------------------------ */
 
+/** True when at least one refurbished device is published (review 30.11.2026: advertise only what is on sale). */
+function gadgero_has_refurbished() {
+	$t = get_term_by( 'slug', 'refurbished', 'pa_condition' );
+	return $t && (int) $t->count > 0;
+}
+
 /** 'new', 'refurbished' or '' for a product or variation. */
 function gadgero_condition( $product ) {
 	if ( ! $product instanceof WC_Product ) {
@@ -383,8 +389,8 @@ function gadgero_card_spec( WC_Product $p ) {
 	$parts = array();
 	foreach ( gadgero_attr_order() as $tax ) {
 		$attr = $p->get_attributes()[ $tax ] ?? null;
-		if ( ! $attr || ! $attr->get_variation() ) {
-			continue;
+		if ( ! $attr || ( ! $attr->get_variation() && ! in_array( $tax, array( 'pa_storage', 'pa_screen-size' ), true ) ) ) {
+			continue; // fixed storage / size is still shown, so every card names the exact configuration
 		}
 		$names = wc_get_product_terms( $p->get_id(), $tax, array( 'fields' => 'names' ) );
 		if ( 'pa_colour' === $tax && count( $names ) > 1 ) {
@@ -558,4 +564,30 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * Review 30.11.2026 (point 6): while no refurbished device is published, the menu links "Neue Geräte" /
+ * "Refurbished-Geräte" become the real categories "Smartphones" / "Tablets". They switch back automatically.
+ */
+add_filter(
+	'wp_get_nav_menu_items',
+	function ( $items ) {
+		if ( is_admin() || gadgero_has_refurbished() ) {
+			return $items;
+		}
+		$map = array( 'filter_condition=new' => 'smartphones', 'filter_condition=refurbished' => 'tablets' );
+		foreach ( $items as $item ) {
+			foreach ( $map as $needle => $slug ) {
+				if ( false !== strpos( (string) $item->url, $needle ) ) {
+					$t = get_term_by( 'slug', $slug, 'product_cat' );
+					if ( $t && $t->count > 0 ) {
+						$item->url   = get_term_link( $t );
+						$item->title = $t->name;
+					}
+				}
+			}
+		}
+		return $items;
+	}
 );

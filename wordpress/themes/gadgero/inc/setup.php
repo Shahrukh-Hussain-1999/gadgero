@@ -70,9 +70,9 @@ add_action(
 
 		if ( is_front_page() ) {
 			// Three.js r147 as in the approved design. NOTE: self-host before launch (GDPR / availability).
-			wp_enqueue_script( 'three', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', array(), null, true );
-			wp_enqueue_script( 'three-gltf', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js', array( 'three' ), null, true );
-			wp_enqueue_script( 'gadgero-hero', GADGERO_URI . '/assets/js/hero.js', array( 'three-gltf', 'gadgero-site' ), gadgero_asset_ver( 'assets/js/hero.js' ), true );
+			wp_enqueue_script( 'three', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', array(), null, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_enqueue_script( 'three-gltf', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js', array( 'three' ), null, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			wp_enqueue_script( 'gadgero-hero', GADGERO_URI . '/assets/js/hero.js', array( 'three-gltf', 'gadgero-site' ), gadgero_asset_ver( 'assets/js/hero.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 			wp_localize_script(
 				'gadgero-hero',
 				'GADGERO_HERO',

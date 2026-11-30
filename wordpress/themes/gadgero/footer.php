@@ -20,7 +20,7 @@ $visit   = $address || $hours;
 	<div class="wrap fgrid<?php echo $visit ? '' : ' no-visit'; ?>">
 		<div>
 			<img class="flogo" src="<?php echo esc_url( gadgero_logo_url() ); ?>" alt="<?php bloginfo( 'name' ); ?>" width="170" height="132" loading="lazy">
-			<p>Neue und refurbished Smartphones, Tablets, Laptops, Desktops, Smartwatches und Zubehör.</p>
+			<p><?php echo esc_html( get_bloginfo( 'description' ) ); ?>.</p>
 		</div>
 		<?php if ( $visit ) : ?>
 			<div>

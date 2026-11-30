@@ -136,7 +136,7 @@
     sel.tabIndex = -1; sel.setAttribute("aria-hidden","true");
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "dd-btn"; btn.setAttribute("aria-haspopup","listbox"); btn.setAttribute("aria-expanded","false");
     var list = document.createElement("ul"); list.className = "dd-list"; list.setAttribute("role","listbox"); list.hidden = true; list.tabIndex = -1;
-    var lbl = sel.closest("label"); if(lbl){ var t = lbl.firstChild; btn.setAttribute("aria-label", (t && t.textContent ? t.textContent.trim() : "Choose") + ": " + sel.value); }
+    var lbl = sel.closest("label"); if(lbl){ var t = lbl.firstChild; btn.setAttribute("aria-label", (t && t.textContent ? t.textContent.trim() : "Auswahl") + ": " + sel.value); }
     var opts = Array.prototype.slice.call(sel.options), hot = sel.selectedIndex;
     opts.forEach(function(o,i){
       var li = document.createElement("li"); li.className = "dd-opt"; li.setAttribute("role","option"); li.dataset.i = i;

@@ -21,5 +21,8 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require GADGERO_DIR . '/inc/product-fields.php';
 	require GADGERO_DIR . '/inc/admin-flags.php';
 	require GADGERO_DIR . '/inc/migrations.php';
+	require GADGERO_DIR . '/inc/specs.php';
+	require GADGERO_DIR . '/inc/migration-6.php';
 	require GADGERO_DIR . '/inc/product-images.php';
+	require GADGERO_DIR . '/inc/seo.php';
 }

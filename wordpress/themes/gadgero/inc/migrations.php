@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const GADGERO_DB_VERSION = 5;
+const GADGERO_DB_VERSION = 6;
 
 /** Placeholder WhatsApp number (does not exist) until the client approves the business number. */
 const GADGERO_WA_DUMMY = '+49 000 0000000';
@@ -64,6 +64,17 @@ function gadgero_run_migrations( $force = false ) {
 	}
 	if ( $v < 5 || $force ) {
 		gadgero_migration_5();
+		update_option( 'gadgero_db_version', 5 );
+	}
+	if ( $v < 6 || $force ) {
+		if ( $force ) {
+			delete_option( 'gadgero_mig6_state' );
+			while ( ! gadgero_migration_6() ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
+			}
+		} elseif ( ! gadgero_migration_6() ) {
+			delete_transient( 'gadgero_migrating' );
+			return; // continues on the next request
+		}
 	}
 	update_option( 'gadgero_db_version', GADGERO_DB_VERSION );
 	delete_transient( 'gadgero_migrating' );

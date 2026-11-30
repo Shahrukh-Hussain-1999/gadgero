@@ -111,7 +111,7 @@ function gadgero_catalogue_v3() {
 	$pro = array( 'Silver', 'Cosmic Orange', 'Deep Blue' );
 	$ipd = array( 'Silver', 'Blue', 'Pink', 'Yellow' );
 	$air = array( 'Space Gray', 'Starlight', 'Purple', 'Blue' );
-	$ph  = array( 'cat' => 'phones', 'art' => 'phone' );
+	$ph  = array( 'cat' => 'smartphones', 'art' => 'phone' );
 	$sam = $ph + array( 'brand' => 'Samsung' );
 	$app = $ph + array( 'brand' => 'Apple' );
 	$tab = array( 'cat' => 'tablets', 'art' => 'tablet', 'brand' => 'Apple', 'conn' => 'Wi-Fi' );
@@ -119,17 +119,17 @@ function gadgero_catalogue_v3() {
 	return array(
 		/* Samsung */
 		$sam + array( 'n' => 'Galaxy S24', 'code' => 'S24', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 599, 659 ), 'col' => $s4 ),
-		$sam + array( 'n' => 'Galaxy S24+', 'code' => 'S24P', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 749, 809 ), 'col' => $s4 ),
+		$sam + array( 'n' => 'Galaxy S24+', 'code' => 'S24P', 'st' => array( '256 GB' ), 'p' => array( 809 ), 'col' => $s4 ),
 		$sam + array( 'n' => 'Galaxy S24 FE', 'code' => 'S24FE', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 479, 539 ), 'col' => array( 'Graphite', 'Gray', 'Blue', 'Mint' ) ),
 		$sam + array( 'n' => 'Galaxy S24 Ultra', 'code' => 'S24U', 'st' => array( '256 GB' ), 'p' => array( 999 ), 'col' => array( 'Titanium Black', 'Titanium Blue', 'Titanium Violet' ), 'short' => '256 GB Speicher, 12 GB Arbeitsspeicher.' ),
 		$sam + array( 'n' => 'Galaxy S25', 'code' => 'S25', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 749, 809 ), 'col' => $s5 ),
-		$sam + array( 'n' => 'Galaxy S25+', 'code' => 'S25P', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 899, 959 ), 'col' => $s5 ),
+		$sam + array( 'n' => 'Galaxy S25+', 'code' => 'S25P', 'st' => array( '256 GB' ), 'p' => array( 959 ), 'col' => $s5 ),
 		$sam + array( 'n' => 'Galaxy S25 FE', 'code' => 'S25FE', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 599, 659 ), 'col' => array( 'Jetblack', 'Navy', 'White', 'Icyblue' ) ),
-		$sam + array( 'n' => 'Galaxy S25 Ultra', 'code' => 'S25U', 'st' => array(), 'p' => array( 1199 ), 'col' => array( 'Titanium Jetblack', 'Titanium Silverblue', 'Titanium Whitesilver' ), 'todo' => 'storage options' ),
-		$sam + array( 'n' => 'Galaxy S26', 'code' => 'S26', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 899, 959 ), 'col' => $s6 ),
-		$sam + array( 'n' => 'Galaxy S26+', 'code' => 'S26P', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 1049, 1109 ), 'col' => $s6 ),
+		$sam + array( 'n' => 'Galaxy S25 Ultra', 'code' => 'S25U', 'st' => array( '256 GB', '512 GB', '1 TB' ), 'p' => array( 1199 ), 'col' => array( 'Titanium Jetblack', 'Titanium Silverblue', 'Titanium Whitesilver' ) ),
+		$sam + array( 'n' => 'Galaxy S26', 'code' => 'S26', 'st' => array( '256 GB' ), 'p' => array( 959 ), 'col' => $s6 ),
+		$sam + array( 'n' => 'Galaxy S26+', 'code' => 'S26P', 'st' => array( '256 GB' ), 'p' => array( 1109 ), 'col' => $s6 ),
 		$sam + array( 'n' => 'Galaxy S26 FE', 'code' => 'S26FE', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 649, 709 ), 'col' => array( 'Graphite', 'Blueberry', 'Pistachio' ) ),
-		$sam + array( 'n' => 'Galaxy S26 Ultra', 'code' => 'S26U', 'st' => array(), 'p' => array( 1399 ), 'col' => $s6, 'todo' => 'storage options' ),
+		$sam + array( 'n' => 'Galaxy S26 Ultra', 'code' => 'S26U', 'st' => array( '256 GB', '512 GB', '1 TB' ), 'p' => array( 1399 ), 'col' => $s6 ),
 		/* Apple iPhone */
 		$app + array( 'n' => 'iPhone 14', 'code' => 'IP14', 'st' => array( '128 GB' ), 'p' => array( 599 ), 'col' => array( 'Midnight', 'Starlight', 'Blue', 'Purple', 'Yellow' ) ),
 		$app + array( 'n' => 'iPhone 15', 'code' => 'IP15', 'st' => array( '128 GB' ), 'p' => array( 699 ), 'col' => array( 'Black', 'Blue', 'Green', 'Yellow', 'Pink' ), 'spec' => 'iphone15' ),
@@ -144,7 +144,7 @@ function gadgero_catalogue_v3() {
 		$app + array( 'n' => 'iPhone 17 Pro Max', 'code' => 'IP17PM', 'st' => array( '256 GB' ), 'p' => array( 1449 ), 'col' => $pro ),
 		/* Apple iPad */
 		$tab + array( 'n' => 'iPad 10,9 Zoll (10. Generation, 2022)', 'code' => 'IPAD10', 'size' => '10,9 Zoll', 'st' => array( '64 GB', '256 GB' ), 'p' => array( 379, 549 ), 'col' => $ipd ),
-		$tab + array( 'n' => 'iPad 10,9 Zoll (11. Generation, 2025)', 'code' => 'IPAD11', 'size' => '10,9 Zoll', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 399, 509 ), 'col' => $ipd ),
+		$tab + array( 'n' => 'iPad 11 Zoll (A16, 2025)', 'code' => 'IPAD11', 'size' => '11 Zoll', 'st' => array( '128 GB', '256 GB' ), 'p' => array( 399, 509 ), 'col' => $ipd ),
 		$tab + array( 'n' => 'iPad Air M3 (7. Generation, 2025)', 'code' => 'AIRM3', 'sz' => array( '11 Zoll' => 0, '13 Zoll' => 200 ), 'st' => array( '128 GB' ), 'p' => array( 599 ), 'col' => $air, 'spec' => 'ipadair_m3' ),
 		$tab + array( 'n' => 'iPad Air M4 (8. Generation, 2026)', 'code' => 'AIRM4', 'sz' => array( '11 Zoll' => 0, '13 Zoll' => 200 ), 'st' => array( '128 GB' ), 'p' => array( 699 ), 'col' => $air, 'spec' => 'ipadair_m4' ),
 	);
@@ -152,7 +152,7 @@ function gadgero_catalogue_v3() {
 
 /** Homepage selection (featured). */
 function gadgero_featured_v3() {
-	return array( 'Apple iPhone Duo', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16', 'Galaxy S26 Ultra', 'Galaxy S25', 'iPad Air M4 (8. Generation, 2026)', 'iPad 10,9 Zoll (11. Generation, 2025)' );
+	return array( 'Apple iPhone Duo', 'iPhone 17 Pro', 'iPhone 17', 'iPhone 16', 'Galaxy S26 Ultra', 'Galaxy S25', 'iPad Air M4 (8. Generation, 2026)', 'iPad 11 Zoll (A16, 2025)' );
 }
 
 /**
@@ -163,7 +163,8 @@ function gadgero_mig_term( $tax, $name, $rename = false ) {
 	$t = get_term_by( 'name', $name, $tax );
 	if ( ! $t ) {
 		$t = get_term_by( 'slug', sanitize_title( $name ), $tax );
-		if ( $t && $rename && $t->name !== $name ) {
+		$german = function_exists( 'gadgero_v6_colour_names' ) ? ( gadgero_v6_colour_names()[ $t ? $t->slug : '' ] ?? '' ) : '';
+		if ( $t && $rename && $t->name !== $name && $t->name !== $german ) { // never undo the German names of v6
 			wp_update_term( $t->term_id, $tax, array( 'name' => $name ) );
 			$t = get_term( $t->term_id, $tax );
 		}
@@ -264,7 +265,7 @@ function gadgero_mig_create( array $d, $order ) {
 					$set['pa_storage'] = $sts[ $i ]->slug;
 				}
 				if ( $st ) {
-					$sku[] = (int) $st;
+					$sku[] = (int) $st . ( false !== stripos( $st, 'TB' ) ? 'TB' : '' );
 				}
 				$sku[] = gadgero_sku_colour( $col );
 				$v->set_parent_id( $pid );

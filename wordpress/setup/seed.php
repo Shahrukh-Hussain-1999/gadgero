@@ -219,7 +219,7 @@ gadgero_seed_attr( 'screen-size', 'Screen Size', array( '10.9-inch', '11-inch', 
 
 $cat_ids = array();
 $order   = 0;
-foreach ( array( 'phones' => 'Phones', 'tablets' => 'Tablets', 'laptops' => 'Laptops', 'desktops' => 'Desktops', 'smartwatches' => 'Smartwatches', 'accessories' => 'Accessories' ) as $slug => $name ) {
+foreach ( array( 'smartphones' => 'Phones', 'tablets' => 'Tablets', 'laptops' => 'Laptops', 'desktops' => 'Desktops', 'smartwatches' => 'Smartwatches', 'accessories' => 'Accessories' ) as $slug => $name ) {
 	$t = get_term_by( 'slug', $slug, 'product_cat' );
 	if ( ! $t ) {
 		$r = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug ) );
@@ -320,7 +320,7 @@ function gadgero_slug( $tax, $name ) {
 $catalogue = array(
 	/* Phones */
 	array(
-		'name' => 'Apple iPhone Duo', 'cat' => 'phones', 'cond' => 'New', 'type' => 'variable',
+		'name' => 'Apple iPhone Duo', 'cat' => 'smartphones', 'cond' => 'New', 'type' => 'variable',
 		'short' => 'A foldable iPhone that opens into a tablet-size screen.',
 		'art' => 'phone', 'art_c1' => '#35c4ff', 'art_c2' => '#0a3fb8', 'art_frame' => '#b7c3d9', 'glow' => '#7fc8ff',
 		'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB', '512 GB' ), 'variation' => true ) ),
@@ -330,7 +330,7 @@ $catalogue = array(
 		),
 	),
 	array(
-		'name' => 'iPhone 17 Pro', 'cat' => 'phones', 'cond' => 'New', 'type' => 'variable',
+		'name' => 'iPhone 17 Pro', 'cat' => 'smartphones', 'cond' => 'New', 'type' => 'variable',
 		'art' => 'phone', 'art_c1' => '#c7ccd6', 'art_c2' => '#4a5568', 'art_frame' => '#d5d9e0', 'glow' => '#c8d2e6',
 		'attrs' => array(
 			'pa_colour'  => array( 'values' => array( 'Silver', 'Cosmic Orange', 'Deep Blue' ), 'variation' => true ),
@@ -345,11 +345,11 @@ $catalogue = array(
 			array( array( 'pa_colour' => 'Deep Blue', 'pa_storage' => '512 GB' ), 'GAD-IP17P-DBL-512', 1299, 2 ),
 		),
 	),
-	array( 'name' => 'iPhone 16', 'cat' => 'phones', 'cond' => 'New', 'sku' => 'GAD-IP16-128-UMA', 'price' => 699, 'stock' => 3, 'art' => 'phone', 'art_c1' => '#7aa2ff', 'art_c2' => '#1a2a66', 'art_frame' => '#6f7fb0', 'glow' => '#7aa2ff', 'attrs' => array( 'pa_storage' => array( 'values' => array( '128 GB' ) ), 'pa_colour' => array( 'values' => array( 'Ultramarine' ) ) ) ),
-	array( 'name' => 'iPhone 15', 'cat' => 'phones', 'cond' => 'Refurbished', 'sku' => 'GAD-IP15-128-BLK-R1', 'price' => 449, 'stock' => 1, 'battery' => '94', 'art' => 'phone', 'art_c1' => '#5a5f6b', 'art_c2' => '#14161c', 'art_frame' => '#3a3d45', 'glow' => '#9aa3b5', 'attrs' => array( 'pa_storage' => array( 'values' => array( '128 GB' ) ), 'pa_colour' => array( 'values' => array( 'Black' ) ) ) ),
-	array( 'name' => 'Galaxy S26', 'cat' => 'phones', 'cond' => 'New', 'sku' => 'GAD-S26-256-CVI', 'price' => 799, 'stock' => 3, 'img' => 's26.webp', 'glow' => '#b9a3ff', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Cobalt Violet' ) ) ) ),
-	array( 'name' => 'Galaxy S26+', 'cat' => 'phones', 'cond' => 'New', 'sku' => 'GAD-S26P-256-ONX', 'price' => 999, 'stock' => 3, 'img' => 's26p.webp', 'glow' => '#9aa3c2', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Onyx Black' ) ) ) ),
-	array( 'name' => 'Galaxy S26 Ultra', 'cat' => 'phones', 'cond' => 'New', 'sku' => 'GAD-S26U-256-SLV', 'price' => 1299, 'stock' => 2, 'img' => 's26u.webp', 'glow' => '#c8cde0', 'summary' => '256 GB · Silver · S Pen included', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Silver' ) ) ) ),
+	array( 'name' => 'iPhone 16', 'cat' => 'smartphones', 'cond' => 'New', 'sku' => 'GAD-IP16-128-UMA', 'price' => 699, 'stock' => 3, 'art' => 'phone', 'art_c1' => '#7aa2ff', 'art_c2' => '#1a2a66', 'art_frame' => '#6f7fb0', 'glow' => '#7aa2ff', 'attrs' => array( 'pa_storage' => array( 'values' => array( '128 GB' ) ), 'pa_colour' => array( 'values' => array( 'Ultramarine' ) ) ) ),
+	array( 'name' => 'iPhone 15', 'cat' => 'smartphones', 'cond' => 'Refurbished', 'sku' => 'GAD-IP15-128-BLK-R1', 'price' => 449, 'stock' => 1, 'battery' => '94', 'art' => 'phone', 'art_c1' => '#5a5f6b', 'art_c2' => '#14161c', 'art_frame' => '#3a3d45', 'glow' => '#9aa3b5', 'attrs' => array( 'pa_storage' => array( 'values' => array( '128 GB' ) ), 'pa_colour' => array( 'values' => array( 'Black' ) ) ) ),
+	array( 'name' => 'Galaxy S26', 'cat' => 'smartphones', 'cond' => 'New', 'sku' => 'GAD-S26-256-CVI', 'price' => 799, 'stock' => 3, 'img' => 's26.webp', 'glow' => '#b9a3ff', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Cobalt Violet' ) ) ) ),
+	array( 'name' => 'Galaxy S26+', 'cat' => 'smartphones', 'cond' => 'New', 'sku' => 'GAD-S26P-256-ONX', 'price' => 999, 'stock' => 3, 'img' => 's26p.webp', 'glow' => '#9aa3c2', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Onyx Black' ) ) ) ),
+	array( 'name' => 'Galaxy S26 Ultra', 'cat' => 'smartphones', 'cond' => 'New', 'sku' => 'GAD-S26U-256-SLV', 'price' => 1299, 'stock' => 2, 'img' => 's26u.webp', 'glow' => '#c8cde0', 'summary' => '256 GB · Silver · S Pen included', 'attrs' => array( 'pa_storage' => array( 'values' => array( '256 GB' ) ), 'pa_colour' => array( 'values' => array( 'Silver' ) ) ) ),
 	/* Smartwatches + accessories (generation: CLIENT CONFIRMATION REQUIRED) */
 	array( 'name' => 'Apple Watch Ultra', 'cat' => 'smartwatches', 'cond' => 'New', 'sku' => 'GAD-AWU-49-TI', 'price' => 799, 'stock' => 2, 'img' => 'watch.webp', 'glow' => '#d7cfc0', 'summary' => '49 mm · Titanium case · GPS + Cellular', 'attrs' => array( 'pa_screen-size' => array( 'values' => array( '49 mm' ) ), 'pa_colour' => array( 'values' => array( 'Natural Titanium' ) ), 'pa_connectivity' => array( 'values' => array( 'GPS + Cellular' ) ) ) ),
 	array( 'name' => 'AirPods Pro', 'cat' => 'accessories', 'cond' => 'New', 'sku' => 'GAD-APP-WHT', 'price' => 249, 'stock' => 5, 'img' => 'airpods.webp', 'glow' => '#d9e3f2', 'summary' => 'Noise cancelling · Charging case', 'attrs' => array( 'pa_colour' => array( 'values' => array( 'White' ) ) ) ),

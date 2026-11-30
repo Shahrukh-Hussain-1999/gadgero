@@ -30,6 +30,10 @@ function gadgero_product_image_files() {
 
 /** Product ID by catalogue code (e.g. "S24U"). */
 function gadgero_product_by_code( $code ) {
+	$by_meta = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'publish', 'draft', 'private' ), 'meta_key' => '_gadgero_code', 'meta_value' => $code, 'posts_per_page' => 1, 'fields' => 'ids' ) ); // phpcs:ignore
+	if ( $by_meta ) {
+		return (int) $by_meta[0];
+	}
 	if ( 'DUO' === $code ) {
 		return gadgero_mig_product_any( 'Apple iPhone Duo' );
 	}
