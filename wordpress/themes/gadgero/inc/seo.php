@@ -375,7 +375,7 @@ add_filter(
 	'robots_txt',
 	function ( $out, $public ) {
 		if ( ! $public ) {
-			return $out; // staging: WordPress already answers "Disallow: /"
+			return $out; // staging: every page carries noindex, nofollow
 		}
 		$path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		foreach ( array( 'warenkorb/', 'kasse/', 'mein-konto/', '*?add-to-cart=', '*&add-to-cart=' ) as $p ) {

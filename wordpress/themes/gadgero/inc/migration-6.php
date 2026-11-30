@@ -235,3 +235,13 @@ function gadgero_migration_6() {
 	wc_delete_product_transients();
 	return true;
 }
+
+/** Migration v7: readable URLs for the "+" models ("galaxy-s24-2" → "galaxy-s24-plus"). */
+function gadgero_migration_7() {
+	foreach ( array( 'S24P' => 'galaxy-s24-plus', 'S25P' => 'galaxy-s25-plus', 'S26P' => 'galaxy-s26-plus' ) as $code => $slug ) {
+		$pid = gadgero_product_by_code( $code );
+		if ( $pid && get_post_field( 'post_name', $pid ) !== $slug ) {
+			wp_update_post( array( 'ID' => $pid, 'post_name' => $slug ) ); // WordPress keeps a redirect from the old slug
+		}
+	}
+}

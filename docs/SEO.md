@@ -19,7 +19,7 @@ Client review 30.11.2026, point 7. The code is in `wordpress/themes/gadgero/inc/
 | 11 | Canonicals | ✅ | WordPress' canonical on products and pages; our own canonical on shop and category pages. Variant URLs (`?attribute_pa_colour=…`) and sorting URLs point to the clean page. |
 | 12 | Variants, filters, duplicates | ✅ | One URL per model (variants are options, not separate pages). `noindex, follow` on sorted or filtered URLs (`orderby`, `filter_*`, `attribute_*`), search, basket, checkout, account, 404, attachment pages and empty categories (Laptops, Desktops, Smartwatches, Zubehör). |
 | 13 | XML sitemap | ✅ | `/wp-sitemap.xml` (WordPress core) with pages, products, categories and brands only. Users, tags, attributes, basket and checkout are removed. Active once indexing is allowed. |
-| 14 | robots.txt | ✅ | Production: basket, checkout, account and add-to-cart URLs are disallowed, plus the sitemap line. Staging: WordPress answers "Disallow: /". |
+| 14 | robots.txt | ✅ | Production: basket, checkout, account and add-to-cart URLs are disallowed, plus the sitemap line. Staging: blocked by the `noindex, nofollow` meta tag on every page (WordPress no longer uses "Disallow: /" for this). |
 | 15 | Staging stays noindex | ✅ | Settings → Reading → "Suchmaschinen davon abhalten…" stays ON on staging (outputs `noindex, nofollow`). Our code only ever **adds** noindex. |
 | 16 | Search Console under the client's ownership | 🔶 client | Customizer → "Gadgero – SEO" has a verification field (HTML-tag method). Steps in section 3. |
 | 17 | Open Graph | ✅ | Title, description, URL and product image for sharing (WhatsApp, Facebook). |

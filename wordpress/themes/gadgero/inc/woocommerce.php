@@ -591,3 +591,6 @@ add_filter(
 		return $items;
 	}
 );
+
+/** Basket / checkout: the shipping row reads "Versand" (WooCommerce's German pack says "Sendung"). */
+add_filter( 'woocommerce_shipping_package_name', fn() => 'Versand' );
